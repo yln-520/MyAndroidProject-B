@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">Focus Flow</string>
+    
+    <!-- 番茄钟 -->
+    <string name="focus_time">专注时间</string>
+    <string name="short_break">短休息</string>
+    <string name="long_break">长休息</string>
+    <string name="start">开始</string>
+    <string name="pause">暂停</string>
+    <string name="resume">继续</string>
+    <string name="stop">停止</string>
+    <string name="reset">重置</string>
+    <string name="time_up">时间到！</string>
+    <string name="focus_complete">专注完成！</string>
+    
+    <!-- 白噪音 -->
+    <string name="white_noise">白噪音</string>
+    <string name="rain">雨声</string>
+    <string name="forest">林涛</string>
+    <string name="ocean">海浪</string>
+    <string name="fire">篝火</string>
+    <string name="volume">音量</string>
+    <string name="noise_off">关闭</string>
+    <string name="noise_on">开启</string>
+    
+    <!-- 设置 -->
+    <string name="settings">设置</string>
+    <string name="focus_duration">专注时长（分钟）</string>
+    <string name="short_break_duration">短休息时长（分钟）</string>
+    <string name="long_break_duration">长休息时长（分钟）</string>
+    
+    <!-- 通知 -->
+    <string name="notification_channel_name">专注提醒</string>
+    <string name="notification_channel_description">番茄钟和白噪音播放通知</string>
+    <string name="notification_title">Focus Flow 运行中</string>
+    <string name="notification_text">专注时间进行中</string>
+</resources>

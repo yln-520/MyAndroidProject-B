@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 应用主色 -->
+    <color name="focus_primary">#FF6B6B</color>
+    <color name="background_light">#F5F5F5</color>
+    
+    <!-- Material Components 必需的颜色 -->
+    <color name="colorPrimary">#FF6B6B</color>
+    <color name="colorPrimaryVariant">#E53935</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    
+    <color name="colorSecondary">#4ECDC4</color>
+    <color name="colorSecondaryVariant">#26A69A</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    
+    <color name="colorBackground">#F5F5F5</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorOnBackground">#212121</color>
+    <color name="colorOnSurface">#212121</color>
+</resources>
