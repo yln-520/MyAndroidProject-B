@@ -1,0 +1,33 @@
+// 保留你核心的阿里云镜像配置，适配AGP 7.4.2版本
+buildscript {
+    repositories {
+        // Google官方仓库必须前置（AGP 7.4.2的核心依赖仅能从这里下载）
+        google()
+        // 阿里云镜像（优先国内访问，解决网络问题）
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/central' }
+        mavenCentral()
+    }
+    dependencies {
+        // 保持你选择的AGP 7.4.2（与Kotlin 1.8.0稳定兼容）
+        classpath 'com.android.tools.build:gradle:7.4.2'
+        // Kotlin插件版本与AGP 7.4.2严格适配
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.8.0'
+    }
+}
+
+allprojects {
+    repositories {
+        // 与buildscript仓库配置完全同步，避免依赖下载不一致
+        google()
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/central' }
+        mavenCentral()
+        maven { url 'https://jitpack.io' }
+    }
+}
+
+// 保留你修复后的clean任务（适配Gradle 7.x+语法）
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}
