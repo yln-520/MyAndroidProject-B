@@ -13,3 +13,6 @@
 .externalNativeBuild
 .cxx
 local.properties
+# 大文件
+*.mp4
+app/src/main/res/raw/video.mp4
