@@ -20,6 +20,7 @@ class FocusService : Service() {
 
     private val binder = FocusBinder()
     private var mediaPlayer: MediaPlayer? = null
+    private var alertPlayer: MediaPlayer? = null  // 结束提醒声音播放器
     private var currentNoiseType: NoiseType = NoiseType.NONE
     private var isPlaying = false
     private var volume: Float = 0.5f
@@ -56,6 +57,7 @@ class FocusService : Service() {
     override fun onDestroy() {
         super.onDestroy()
         stopNoise()
+        stopAlertSound()
         countdownJob?.cancel()
         serviceScope.cancel()
     }
@@ -87,6 +89,7 @@ class FocusService : Service() {
             
             if (remainingTime <= 0) {
                 isRunning = false
+                playAlertSound()  // 播放结束提醒声音
                 onTimeCompleteListener?.invoke()
                 updateNotification()
             }
@@ -239,6 +242,63 @@ class FocusService : Service() {
     fun getVolume(): Float = volume
     fun getCurrentNoiseType(): NoiseType = currentNoiseType
     fun isNoisePlaying(): Boolean = isPlaying
+
+    /**
+     * 播放结束提醒声音
+     */
+    private fun playAlertSound() {
+        try {
+            // 尝试获取提醒声音资源ID
+            val alertResourceId = resources.getIdentifier("alert_complete", "raw", packageName)
+            if (alertResourceId == 0) {
+                android.util.Log.w("FocusService", "提醒声音资源不存在")
+                return
+            }
+
+            // 检查资源是否存在
+            try {
+                val inputStream = resources.openRawResource(alertResourceId)
+                inputStream.close()
+            } catch (e: Exception) {
+                android.util.Log.w("FocusService", "无法打开提醒声音资源: ${e.message}")
+                return
+            }
+
+            // 停止之前的提醒声音
+            stopAlertSound()
+
+            // 创建并播放提醒声音
+            alertPlayer = MediaPlayer.create(this, alertResourceId)?.apply {
+                setOnCompletionListener {
+                    // 播放完成后释放资源
+                    it.release()
+                    alertPlayer = null
+                }
+                setOnErrorListener { mp, what, extra ->
+                    android.util.Log.e("FocusService", "提醒声音播放错误: what=$what, extra=$extra")
+                    mp.release()
+                    alertPlayer = null
+                    false
+                }
+                start()
+            }
+        } catch (e: Exception) {
+            android.util.Log.e("FocusService", "播放提醒声音失败: ${e.message}", e)
+        }
+    }
+
+    /**
+     * 停止提醒声音
+     */
+    private fun stopAlertSound() {
+        alertPlayer?.let {
+            if (it.isPlaying) {
+                it.stop()
+            }
+            it.release()
+        }
+        alertPlayer = null
+    }
 
     /**
      * 创建通知渠道

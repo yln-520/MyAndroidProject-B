@@ -1,16 +1,20 @@
 package com.fenghaohao.a202305100107.mytest
 
+import android.app.AlertDialog
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
 import android.os.Bundle
 import android.os.IBinder
+import android.text.InputType
+import android.view.LayoutInflater
 import android.widget.SeekBar
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.fenghaohao.a202305100107.mytest.databinding.ActivityMainBinding
+import com.fenghaohao.a202305100107.mytest.databinding.DialogCustomTimeBinding
 import com.fenghaohao.a202305100107.mytest.service.FocusService
 import com.fenghaohao.a202305100107.mytest.ui.view.CountdownView
 import com.google.android.material.button.MaterialButton
@@ -73,6 +77,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupClickListeners() {
         // 时间选择按钮
+        binding.btnQuickFocus.setOnClickListener {
+            setTime(1 * 60 * 1000L, "快速专注")  // 1分钟
+        }
         binding.btnFocusTime.setOnClickListener {
             setTime(25 * 60 * 1000L, "专注时间")
         }
@@ -81,6 +88,11 @@ class MainActivity : AppCompatActivity() {
         }
         binding.btnLongBreak.setOnClickListener {
             setTime(15 * 60 * 1000L, "长休息")
+        }
+
+        // 自定义时间按钮
+        binding.btnCustomTime.setOnClickListener {
+            showCustomTimeDialog()
         }
 
         // 控制按钮
@@ -109,6 +121,8 @@ class MainActivity : AppCompatActivity() {
                 else -> FocusService.NoiseType.NONE
             }
             focusService?.playNoise(noiseType)
+            // 更新倒计时View显示的唱片图片
+            countdownView.setNoiseType(noiseType)
         }
 
         // 音量调节
@@ -167,9 +181,11 @@ class MainActivity : AppCompatActivity() {
 
         val isRunning = focusService!!.getIsRunning()
         val remainingTime = focusService!!.getRemainingTime()
+        val currentNoiseType = focusService!!.getCurrentNoiseType()
 
         countdownView.setRemainingTime(remainingTime)
         countdownView.setRunning(isRunning)
+        countdownView.setNoiseType(currentNoiseType)  // 同步白噪音类型
 
         btnStart.isEnabled = !isRunning
         btnPause.isEnabled = isRunning
@@ -178,6 +194,45 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         updateUI()
+    }
+
+    /**
+     * 显示自定义时间对话框
+     */
+    private fun showCustomTimeDialog() {
+        if (focusService?.getIsRunning() == true) {
+            Toast.makeText(this, "请先停止当前计时", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val dialogBinding = DialogCustomTimeBinding.inflate(LayoutInflater.from(this))
+        val dialog = AlertDialog.Builder(this)
+            .setView(dialogBinding.root)
+            .create()
+
+        dialogBinding.btnCancel.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialogBinding.btnConfirm.setOnClickListener {
+            val minutesText = dialogBinding.etMinutes.text?.toString()?.trim()
+            if (minutesText.isNullOrBlank()) {
+                Toast.makeText(this, getString(R.string.enter_minutes), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            val minutes = minutesText.toIntOrNull()
+            if (minutes == null || minutes < 1 || minutes > 120) {
+                Toast.makeText(this, getString(R.string.invalid_time), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            val timeInMillis = minutes * 60 * 1000L
+            setTime(timeInMillis, "自定义(${minutes}分钟)")
+            dialog.dismiss()
+        }
+
+        dialog.show()
     }
 
     override fun onDestroy() {

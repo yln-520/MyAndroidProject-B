@@ -2,6 +2,8 @@
 <resources>
     <!-- 应用主色 -->
     <color name="focus_primary">#FF6B6B</color>
+    <color name="focus_primary_dark">#E53935</color>
+    <color name="focus_primary_light">#FF8A80</color>
     <color name="background_light">#F5F5F5</color>
     
     <!-- Material Components 必需的颜色 -->
@@ -17,4 +19,9 @@
     <color name="colorSurface">#FFFFFF</color>
     <color name="colorOnBackground">#212121</color>
     <color name="colorOnSurface">#212121</color>
+    
+    <!-- 辅助颜色 -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="divider">#E0E0E0</color>
 </resources>

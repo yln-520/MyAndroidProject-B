@@ -28,6 +28,9 @@
     <string name="focus_duration">专注时长（分钟）</string>
     <string name="short_break_duration">短休息时长（分钟）</string>
     <string name="long_break_duration">长休息时长（分钟）</string>
+    <string name="custom_time">自定义时间</string>
+    <string name="enter_minutes">请输入分钟数</string>
+    <string name="invalid_time">请输入1-120之间的分钟数</string>
     
     <!-- 通知 -->
     <string name="notification_channel_name">专注提醒</string>
