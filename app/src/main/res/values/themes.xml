@@ -24,6 +24,16 @@
         <!-- 窗口背景 -->
         <item name="android:windowBackground">@color/colorBackground</item>
     </style>
+
+    <!-- 启动页主题 -->
+    <style name="SplashTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowBackground">@color/focus_primary</item>
+        <item name="android:statusBarColor">@color/focus_primary</item>
+        <item name="android:navigationBarColor">@color/focus_primary</item>
+    </style>
 </resources>
 
 
